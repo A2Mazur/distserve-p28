@@ -1,0 +1,9 @@
+{
+  "python": "3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 21.0.0 (clang-2100.3.34.2)]",
+  "platform": "macOS-26.5.1-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "external_runtime_dependencies": [],
+  "profile_sha256": "f5daa7346d6c0e3a69a830ac4ece11432891e09d610bcf3125d916c48b31f512",
+  "wall_time_s": 0.03338962499947229,
+  "peak_rss_bytes": 24150016
+}

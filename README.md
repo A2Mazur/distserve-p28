@@ -8,38 +8,42 @@
 - Серебренников Дан
 - Мазур Александр
 
-## Сокращённый запуск
+## Сквозной запуск КТ-2
 
-Первая точка: запуск **авторского эталона** и независимая аналитическая проверка.
-Собственный событийный симулятор — следующий этап. Нужны Python 3.11–3.14, CPU
-и до 1 ГБ RAM для этих проверок. Проверено на Python 3.14.8, macOS arm64.
-GPU, Docker, веса LLM и ShareGPT не нужны. Интернет требуется только для
-установки зависимостей: эталон и профили уже включены.
+Вторая точка запускает **собственный событийный CPU-симулятор** раздельных
+prefill/decode, FIFO-очередь передачи KV, сбор событий и обработку метрик.
+Нужен только Python 3.11–3.14; внешние пакеты, GPU, Docker и веса LLM не нужны.
 
 ```bash
-python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python scripts/checkpoint1.py --output artifacts/local/checkpoint-1
-.venv/bin/python scripts/verify_evidence.py artifacts/local/checkpoint-1
+python3 scripts/checkpoint2.py --output artifacts/local/checkpoint-2
+python3 scripts/verify_checkpoint2.py artifacts/local/checkpoint-2
 ```
 
-Ожидается `PASS`: 18 прогонов, 60 завершений запросов, 96 аналитических сравнений
-с погрешностью ≤`1e-8` мс. Новый запуск сохраняется отдельно от
-[сданных результатов](artifacts/checkpoint-1/). Протокол и ограничения:
-[контрольная точка 1](nis/checkpoints/01.md).
+Ожидается `PASS`: 4 завершённых запроса, 90 событий и 28 сравнений с закреплённым
+авторским эталоном с погрешностью ≤`1e-8` мс. Новый запуск сохраняется отдельно
+от [сданных результатов](artifacts/checkpoint-2/). Запись запуска можно прочитать
+в [demo.txt](artifacts/checkpoint-2/demo.txt) или воспроизвести командой
+`asciinema play artifacts/checkpoint-2/demo.cast`. Протокол и ограничения:
+[контрольная точка 2](nis/checkpoints/02.md).
+
+Команды КТ-1 с запуском самого эталона сохранены в её [протоколе](nis/checkpoints/01.md).
 
 ## Навигация
 
 - [Описание проекта](nis/project.md)
 - [План эксперимента](nis/experiment-plan.md)
 - [Контрольная точка 1](nis/checkpoints/01.md)
+- [Контрольная точка 2](nis/checkpoints/02.md)
 - [Состояние проекта](nis/status.md)
 - [Результаты](nis/results.md)
 - [Описание применения генеративной модели](nis/ai-usage.md)
 - [Адаптер эталона и аналитические проверки](scripts/checkpoint1.py)
+- [Собственная событийная модель](distserve_sim/model.py)
+- [Сквозной запуск КТ-2](scripts/checkpoint2.py)
+- [Независимая проверка КТ-2](scripts/verify_checkpoint2.py)
 - [Проверка целостности свидетельств](scripts/verify_evidence.py)
 - [Входы и настройки проверок](configs/checkpoint-1.json)
 - [Исходные события, метрики и окружение](artifacts/checkpoint-1/)
 - [Происхождение и лицензия эталона](third_party/distserve/README.md)
 
-Файлы второй, третьей точки и итоговой сдачи добавляются к соответствующим этапам.
+Файлы третьей точки и итоговой сдачи добавляются к соответствующим этапам.
