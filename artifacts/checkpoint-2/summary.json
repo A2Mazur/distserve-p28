@@ -1,0 +1,14 @@
+{
+  "requests": 4,
+  "completed": 4,
+  "slo_ok": 3,
+  "measurement_window_s": 0.42555817077731883,
+  "throughput_rps": 9.399420043313125,
+  "goodput_rps": 7.049565032484843,
+  "mean_ttft_ms": 129.0267752352321,
+  "mean_tpot_ms": 32.93101419487549,
+  "max_decode_batch_size": 3,
+  "peak_kv_resident_bytes": 838860800,
+  "kv_cache_capacity_bytes": 85899345920,
+  "peak_kv_capacity_fraction": 0.009765625
+}

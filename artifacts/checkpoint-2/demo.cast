@@ -1,0 +1,8 @@
+{"version": 2, "width": 90, "height": 14, "timestamp": 1796206437, "env": {"TERM": "xterm-256color", "SHELL": "/bin/zsh"}}
+[0.2, "o", "$ python scripts/checkpoint2.py --output artifacts/checkpoint-2\r\n"]
+[0.55, "o", "Independent disaggregated simulation: PASS\r\n"]
+[0.9, "o", "requests=4, completed=4, SLO=3/4\r\n"]
+[1.25, "o", "mean TTFT=129.026775 ms, mean TPOT=32.931014 ms\r\n"]
+[1.6, "o", "maximum decode batch=3, peak KV=0.781 GiB\r\n"]
+[1.9500000000000002, "o", "reference comparisons=28, max difference=0 ms\r\n"]
+[2.3000000000000003, "o", "evidence: artifacts/checkpoint-2\r\n"]

@@ -1,0 +1,21 @@
+{
+  "model": "facebook/opt-13b",
+  "profile_engine": "distserve",
+  "tensor_parallelism": 1,
+  "pipeline_parallelism": 1,
+  "prefill_workers": 1,
+  "decode_workers": 1,
+  "decode_max_batch_size": 64,
+  "kv_cache_capacity_bytes": 85899345920,
+  "network_gbps": 100.0,
+  "network_latency_ms": 0.1,
+  "ttft_slo_ms": 200.0,
+  "tpot_slo_ms": 100.0,
+  "requests": [
+    {"id": 0, "arrival_ms": 0.0, "input_tokens": 128, "decode_steps": 7},
+    {"id": 1, "arrival_ms": 0.0, "input_tokens": 512, "decode_steps": 3},
+    {"id": 2, "arrival_ms": 25.0, "input_tokens": 256, "decode_steps": 5},
+    {"id": 3, "arrival_ms": 50.0, "input_tokens": 1024, "decode_steps": 3}
+  ],
+  "reference_case": {"id": 0, "arrival_ms": 0.0, "input_tokens": 512, "decode_steps": 4}
+}

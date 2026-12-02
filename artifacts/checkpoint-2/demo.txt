@@ -1,0 +1,7 @@
+$ python scripts/checkpoint2.py --output artifacts/checkpoint-2
+Independent disaggregated simulation: PASS
+requests=4, completed=4, SLO=3/4
+mean TTFT=129.026775 ms, mean TPOT=32.931014 ms
+maximum decode batch=3, peak KV=0.781 GiB
+reference comparisons=28, max difference=0 ms
+evidence: artifacts/checkpoint-2

@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "independent_model": true,
+  "events": 90,
+  "requests_completed": 4,
+  "reference_checks": 28,
+  "max_reference_difference_ms": 0.0,
+  "checks": [
+    "unique lifecycle",
+    "event chronology",
+    "phase order",
+    "decode-step conservation",
+    "resource non-overlap",
+    "network capacity",
+    "queue drain",
+    "metric decomposition",
+    "decode batching",
+    "KV residency bound",
+    "pinned-reference agreement"
+  ]
+}
